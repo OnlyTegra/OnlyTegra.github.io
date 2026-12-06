@@ -22,12 +22,11 @@ jobs:
       - name: Scarica dati da Fortnite-API
         env:
           API_KEY: ${{ secrets.FORTNITE_API_KEY }}
-          EPIC_NAME: "TEGRA NEED TOKEN"
+          EPIC_ACCOUNT_ID: "bf3b99f1403545abaa1ff37e1b8d6e75"
         run: |
           HTTP_STATUS=$(curl -s -G -w "%{http_code}" -o temp_stats.json \
             -H "Authorization: $API_KEY" \
-            --data-urlencode "name=$EPIC_NAME" \
-            "https://fortnite-api.com/v2/stats/br/v2")
+            "https://fortnite-api.com/v2/stats/br/v2/$EPIC_ACCOUNT_ID")
 
           if [ "$HTTP_STATUS" -eq 200 ]; then
             mv temp_stats.json stats.json
