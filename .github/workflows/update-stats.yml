@@ -22,7 +22,7 @@ jobs:
       - name: Scarica dati da Fortnite-API
         env:
           API_KEY: ${{ secrets.FORTNITE_API_KEY }}
-          EPIC_NAME: "TEGRA NEED TOKEN"
+          EPIC_NAME: "Tegra シ"
         run: |
           HTTP_STATUS=$(curl -s -G -w "%{http_code}" -o temp_stats.json \
             -H "Authorization: $API_KEY" \
